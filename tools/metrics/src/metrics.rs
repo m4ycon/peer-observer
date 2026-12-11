@@ -410,6 +410,7 @@ pub struct Metrics {
     pub log_compact_block_reconstruction_requested_bytes: IntCounter,
     pub log_compact_block_reconstruction_txs_requested: IntCounter,
     pub log_compact_block_reconstruction_txs_extra_pool: IntCounter,
+    pub log_compact_block_reconstruction_extra_pool_bytes: IntCounter,
 }
 
 impl Metrics {
@@ -634,6 +635,7 @@ impl Metrics {
         ic!(log_compact_block_reconstruction_requested_bytes, "The number of bytes requested for compact block reconstruction.", registry);
         ic!(log_compact_block_reconstruction_txs_requested, "The number of transactions requested for compact block reconstruction.", registry);
         ic!(log_compact_block_reconstruction_txs_extra_pool, "The number of transactions requested for compact block reconstruction that were found in the extra transaction pool.", registry);
+        ic!(log_compact_block_reconstruction_extra_pool_bytes, "The number of bytes of transactions found in the extra transaction pool for compact block reconstruction.", registry);
 
         Self {
             registry,
@@ -855,6 +857,7 @@ impl Metrics {
             log_compact_block_reconstruction_requested_bytes,
             log_compact_block_reconstruction_txs_requested,
             log_compact_block_reconstruction_txs_extra_pool,
+            log_compact_block_reconstruction_extra_pool_bytes,
         }
     }
 }

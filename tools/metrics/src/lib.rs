@@ -1681,6 +1681,11 @@ fn handle_log_event(log: &Log, state_arc: Arc<Mutex<State>>, metrics: metrics::M
             metrics
                 .log_compact_block_reconstruction_txs_extra_pool
                 .inc_by(block.extra_pool_txn_count.into());
+            if let Some(bytes) = block.extra_pool_txn_bytes {
+                metrics
+                    .log_compact_block_reconstruction_extra_pool_bytes
+                    .inc_by(bytes.into());
+            }
         }
     }
 }

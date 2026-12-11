@@ -3845,6 +3845,9 @@ async fn test_integration_metrics_compact_block_reconstruction_requested_bytes()
                         extra_pool_txn_count: 0,
                         requested_txn_count: 0,
                         requested_txn_bytes: 777,
+                        prefilled_txn_bytes: None,
+                        mempool_txn_bytes: None,
+                        extra_pool_txn_bytes: None,
                     },
                 )),
             }))
@@ -3882,6 +3885,9 @@ async fn test_integration_metrics_compact_block_reconstruction_stats() {
                         extra_pool_txn_count: 6,
                         requested_txn_count: 3,
                         requested_txn_bytes: 444,
+                        prefilled_txn_bytes: None,
+                        mempool_txn_bytes: None,
+                        extra_pool_txn_bytes: None,
                     },
                 )),
             }))
@@ -3920,6 +3926,9 @@ async fn test_integration_metrics_compact_block_reconstruction_stats() {
                         extra_pool_txn_count: 7,
                         requested_txn_count: 1,
                         requested_txn_bytes: 777,
+                        prefilled_txn_bytes: None,
+                        mempool_txn_bytes: None,
+                        extra_pool_txn_bytes: None,
                     },
                 )),
             }))
@@ -3952,6 +3961,44 @@ async fn test_integration_metrics_compact_block_reconstruction_stats() {
         peerobserver_log_compact_block_reconstruction_txs_requested 4
         peerobserver_log_compact_block_reconstruction_requested_bytes 1221
         peerobserver_log_compact_block_reconstruction_txs_extra_pool 13
+        "#,
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn test_integration_metrics_compact_block_reconstruction_extra_pool_bytes() {
+    println!("test that log-extractor compact block reconstruction extra pool bytes metric works");
+
+    publish_and_check(
+        &[
+            Event::new(PeerObserverEvent::LogExtractor(log_extractor::Log {
+                category: LogDebugCategory::Unknown.into(),
+                log_timestamp: 1234,
+                threadname: String::new(),
+                log_level: log_extractor::LogLevel::Info.into(),
+                log_line_bytes: 4,
+                log_event: Some(log_extractor::log::LogEvent::CompactBlockReconstructedLog(
+                    log_extractor::CompactBlockReconstructedLog {
+                        block_hash:
+                            "000000000000000000015b62bd7219241b46793581d92e7df8ff11397b4e6f1b"
+                                .to_string(),
+                        prefilled_txn_count: 1,
+                        mempool_txn_count: 396,
+                        extra_pool_txn_count: 2,
+                        requested_txn_count: 0,
+                        requested_txn_bytes: 0,
+                        prefilled_txn_bytes: Some(250),
+                        mempool_txn_bytes: Some(123456),
+                        extra_pool_txn_bytes: Some(450),
+                    },
+                )),
+            }))
+            .unwrap(),
+        ],
+        Subject::LogExtractor,
+        r#"
+        peerobserver_log_compact_block_reconstruction_extra_pool_bytes 450
         "#,
     )
     .await;
@@ -4001,6 +4048,9 @@ async fn test_integration_metrics_compact_block_reconstruction_state_cleanup() {
                 extra_pool_txn_count: 0,
                 requested_txn_count: 1,
                 requested_txn_bytes: 777,
+                prefilled_txn_bytes: None,
+                mempool_txn_bytes: None,
+                extra_pool_txn_bytes: None,
             },
         )),
     }))
@@ -4038,6 +4088,9 @@ async fn test_integration_metrics_compact_block_reconstruction_state_cleanup() {
                 extra_pool_txn_count: 0,
                 requested_txn_count: 1,
                 requested_txn_bytes: 777,
+                prefilled_txn_bytes: None,
+                mempool_txn_bytes: None,
+                extra_pool_txn_bytes: None,
             },
         )),
     }))
